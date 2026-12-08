@@ -149,17 +149,17 @@ template:
   - weather:
     - unique_id: weather.vitality_goes
       name: "Vitality GOES"
-      condition_template: "{{ states('sensor.vitality_goes_conditions') }}"
-      temperature_template: "{{ states('sensor.vitality_goes_temp') | float }}"
+      condition: "{{ states('sensor.vitality_goes_conditions') }}"
+      temperature: "{{ states('sensor.vitality_goes_temp') | float }}"
       temperature_unit: "°F"
-      humidity_template: "{{ states('sensor.vitality_goes_humidity') | float }}"
-      pressure_template: "{{ states('sensor.vitality_goes_pressure') | float }}"
+      humidity: "{{ states('sensor.vitality_goes_humidity') | float }}"
+      pressure: "{{ states('sensor.vitality_goes_pressure') | float }}"
       pressure_unit: "inHg"
-      wind_speed_template: "{{ states('sensor.vitality_goes_wind') | float }}"
+      wind_speed: "{{ states('sensor.vitality_goes_wind') | float }}"
       wind_speed_unit: "mph"
-      wind_bearing_template: "{{ states('sensor.vitality_goes_wind_direction') }}"
-      attribution_template: "Powered by Vitality GOES - https://github.com/JVital2013/vitality-goes"
-      forecast_daily_template: >
+      wind_bearing: "{{ states('sensor.vitality_goes_wind_direction') }}"
+      attribution: "Powered by Vitality GOES - https://github.com/JVital2013/vitality-goes"
+      forecast_daily: >
         {% set forecast = namespace(value=[]) %}
         {% if state_attr("sensor.vitality_goes_forecast_day_1", "maxTemp") == none %}
           {% set forecastDay = namespace(value=1) %}
